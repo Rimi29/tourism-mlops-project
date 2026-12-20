@@ -4,8 +4,8 @@ from sklearn.model_selection import train_test_split
 df = pd.read_csv("tourism_project/data/tourism.csv")
 df.drop(columns=["CustomerID"], inplace=True)
 
-X = df.drop(columns=["ProdTaken"])
-y = df["ProdTaken"]
+X = df.drop(columns=["ProdTaken"]) ## dropping the Target variable from X
+y = df["ProdTaken"] ## Storing the target variable in y
 
 # stratify=y keeps the (imbalanced) failure ratio consistent across splits
 Xtrain, Xtest, ytrain, ytest = train_test_split(
