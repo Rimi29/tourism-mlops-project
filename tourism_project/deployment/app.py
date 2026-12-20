@@ -9,7 +9,7 @@ model = joblib.load(model_path)
 
 st.title("Visit With Us App")
 st.write("""
-This application predicts  predicts whether a customer will purchase
+This application predicts whether a customer will purchase
 the newly introduced Wellness Tourism Package before contacting them.
 """)
 
@@ -54,8 +54,8 @@ input_data = pd.DataFrame([{
     "MonthlyIncome": MonthlyIncome
 }])
 
-if st.button("Predict Failure"):
+if st.button("Predict Purchase"):
     prediction = model.predict(input_data)[0]
-    result = "Tourism Package Not Purchased" if prediction == 1 else "Tourism Package Purchased"
+    result = "Tourism Package Purchased" if prediction == 1 else "Tourism Package Not Purchased"
     st.subheader("Prediction Result:")
     st.success(f"The model predicts: **{result}**")
